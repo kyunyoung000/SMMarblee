@@ -57,7 +57,7 @@ char* smmObj_getObjectName(void *ptr);
 int smmObj_getObjectType (void *ptr);
 int smmObj_getObjectEnergy(void *ptr);
 int smmObj_getObjectCredit(void *ptr);
-char* smmObj_getTypeName(void *ptr);
+char* smmObj_getObjectTypeName(void *ptr);
 int smmObj_getObjectGrade(void *ptr);
 //member retrieving
 

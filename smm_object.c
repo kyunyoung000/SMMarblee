@@ -13,18 +13,18 @@
 #define MAX_NODETYPE    7
 
 
-#define GRADE_A+        0
+#define GRADE_AP        0
 #define GRADE_A0        1
-#define GRADE_A-        2
-#define GRADE_B+        3
+#define GRADE_AM        2
+#define GRADE_BP        3
 #define GRADE_B0        4
-#define GRADE_B-        5
-#define GRADE_C+        6
+#define GRADE_BM        5
+#define GRADE_CP        6
 #define GRADE_C0        7
-#define GRADE_C-        8
-#define GRADE_D+        9
+#define GRADE_CM        8
+#define GRADE_DP        9
 #define GRADE_D0        10
-#define GRADE_D-        11
+#define GRADE_DM        11
 #define GRADE_F         12
 
 
@@ -41,7 +41,7 @@ static char smmObj_NodeName[MAX_NODETYPE][MAX_CHARNAME] = {
        "festival"
 };
 
-static char smmObj_gradeName[MAX_GRADE][MAX_CHARNAME] = {
+static char smmObj_gradeName[SMMNODE_MAX_GRADE][MAX_CHARNAME] = {
        "A+",
        "A0",
        "A-",
@@ -67,6 +67,7 @@ typedef struct {
         int credit;
         int energy;
         int grade;
+        int typename;
        }smmObj_object_t;
 
     
@@ -113,12 +114,6 @@ int smmObj_getObjectEnergy(void *ptr)
     return(objPtr->energy);
 }
 
-char* smmObj_getTypeName(void *ptr)
-{
-      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-      
-      return (objPtr->typename);
-}
 
 int smmObj_getObjectCredit(void *ptr) 
 {
@@ -127,12 +122,13 @@ int smmObj_getObjectCredit(void *ptr)
     return(objPtr->credit);
 }
     
-int smmObj_getObjectobjType(void *ptr) 
+char* smmObj_getTypeName(void *ptr)
 {
-    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-    
-    return(objPtr->objType);
+      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+      
+      return (objPtr->typename);
 }
+
 
     
 int smmObj_getObjectGrade(void *ptr) 
