@@ -50,6 +50,8 @@
 */
 
 #define SMMNODE_MAX_GRADE       13
+#define SMMNODE_MAX_FOOD        13 //
+#define SMMNODE_MAX_FEST        5
 
 //object generation
 void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade);

@@ -40,17 +40,21 @@ smm_player_t *smm_players;//동적메모리 할당
 void generatePlayers(int n, int initEnergy); // generate a new player
 void printPlayerStatus(void);  // print all player status at the beginning of each turn 
 void* findGrade(int player, char *lectureName);//find the grade from the player's grade history
-
+void printGrades(int player); //print grade history of the player
 
 
 //function prototypes
 #if 0
-void printGrades(int player); //print grade history of the player
 float calcAverageGrade(int player); //calculate average grade of the player
 smmGrade_e takeLecture(int player, char *lectureName, int credit); //take the lecture (insert a grade of the player)
 void printGrades(int player); //print all the grade history of the player
 #endif
 
+void printGrades(int player)//print grade history of the player
+{
+    
+     
+}
 
 
 void* findGrade(int player, char *lectureName)//find the grade from the player's grade history
@@ -96,7 +100,7 @@ void goForward(int player, int step)//make player go "step" steps on the board(c
      
      for(i=0; i<step; i++)
      {
-              smm_players[player].pos = (smm_players[player].pos + 1)%smm_board_nr;//위 printf와 동일하게 수정 (get 함수 불렀던 부분)  
+              smm_players[player].pos = (smm_players[player].pos + 1)%smm_board_nr;
               printf(" => moved to %i(%s)\n", smm_players[player].pos, smmObj_getObjectName(ptr));
      }
 }
@@ -124,7 +128,7 @@ void generatePlayers(int n, int initEnergy) //generate a new player
               smm_players[i].flag_graduated = 0;
               
               
-              printf("Input %i-th player name :");
+              printf("Input %i-th player name :", i);
               scanf("%s", &smm_players[i].name[0]);
               fflush(stdin);
      }
@@ -140,10 +144,10 @@ int rolldie(int player)
     c = getchar();
     fflush(stdin);
     
-#if 0
+
     if (c == 'g')
         printGrades(player);
-#endif    
+    
     return (rand()%MAX_DIE + 1);
 }
 
@@ -157,7 +161,10 @@ void actionNode(int player)
     int credit = smmObj_getObjectCredit(ptr);
     int energy = smmObj_getObjectEnergy(ptr);
     int grade;
-    void *gradePtr;//*어디에 붙여야 하는가  
+    int festival;
+    void *gradePtr;
+    void *foodPtr;
+    void *festPtr;
     
     printf(" --> player%i pos : %i, type : %s, credit : %i, energy : %i\n", player, 
                smm_players[player].pos, smmObj_getObjectType(ptr), credit, energy);
@@ -180,25 +187,24 @@ void actionNode(int player)
         }
         break;
              
-        case SMMNODE_TYPE_RESTAURANT:
+        case SMMNODE_TYPE_RESTAURANT://in restaurant -> existing energy + energy 
              smm_players[player].energy += energy;
              
              break;
              
              
-        case SMMNODE_TYPE_LABORATORY:
-        if( smm_players[player].die_result > rand()%MAX_DIE + 1)
+        case SMMNODE_TYPE_LABORATORY:  
+        if( smm_players[player].die_result < rand()%MAX_DIE + 1)
            {
-                       smm_players[player].flag_lab = 1;
+                       smm_players[player].flag_lab = 1;// flag_lab = 1 : failed to get out of the lab 
            }
            break;
              
-             break;
              
              
         case SMMNODE_TYPE_HOME:
              smm_players[player].energy += energy;
-        if(smm_players[player].credit <= GRADUATE_CREDIT)
+        if(smm_players[player].credit >= GRADUATE_CREDIT)// credit> graduate credit -> the condition of being able to graduate
              {
                    smm_players[player].flag_graduated = 1;
              }
@@ -212,31 +218,31 @@ void actionNode(int player)
              
              
         case SMMNODE_TYPE_FOODCHANCE:
-        if(findGrade(player,smmObj_getObjectName(ptr)) == NULL)//(대상으로 하는 과목명 입력), findGrade 함수 구현  
+        if(findGrade(player,smmObj_getObjectName(ptr)) == NULL)
         {
-             smm_players[player].credit += credit;
-             smm_players[player].energy -= energy;
+             
+             smm_players[player].energy += energy;// existing energy + random energy 
               
-             grade = rand()%SMMNODE_MAX_GRADE;
+             energy = rand()%SMMNODE_MAX_FOOD;  // SMMNODE_MAX_FOOD: Maximum energy of food  
              
-             gradePtr = smmObj_genObject(smmObj_getObjectName(ptr), SMMNODE_OBJTYPE_GRADE, type, credit, energy, grade);
+             foodPtr = smmObj_genObject(smmObj_getObjectName(ptr), SMMNODE_OBJTYPE_FOOD, type, credit, energy, grade);
              
-             smmdb_addTail(LISTNO_OFFSET_GRADE+player, gradePtr); 
+             smmdb_addTail(LISTNO_FOODCARD+energy, foodPtr); 
         }
 
              break;
              
         case SMMNODE_TYPE_FESTIVAL:  
-        if(findGrade(player,smmObj_getObjectName(ptr)) == NULL)//(대상으로 하는 과목명 입력), findGrade 함수 구현  
+        if(findGrade(player,smmObj_getObjectName(ptr)) == NULL)  
         {
-             smm_players[player].credit += credit;
-             smm_players[player].energy -= energy;
+             
+             
               
-             grade = rand()%SMMNODE_MAX_GRADE;
+             festival = rand()%SMMNODE_MAX_FEST; // SMMNODE_MAX_FEST : Maximum number of missions
              
-             gradePtr = smmObj_genObject(smmObj_getObjectName(ptr), SMMNODE_OBJTYPE_GRADE, type, credit, energy, grade);
+             festPtr = smmObj_genObject(smmObj_getObjectName(ptr), SMMNODE_OBJTYPE_FEST, type, credit, energy, grade);
              
-             smmdb_addTail(LISTNO_OFFSET_GRADE+player, gradePtr); 
+             smmdb_addTail(LISTNO_FESTCARD, festPtr); 
         }
         
              break;
@@ -303,7 +309,7 @@ int main(int argc, const char * argv[]) {
         void* ptr;
         printf("%s %i %i %i\n", name, type, credit, energy);
         ptr = smmObj_genObject(name, SMMNODE_OBJTYPE_BOARD, type, credit, energy, 0);
-        smm_board_nr = smmdb_addTail(LISTNO_FOODCARD, ptr);
+        smm_food_nr = smmdb_addTail(LISTNO_FOODCARD, ptr);
     }
     fclose(fp);
     printf("Total number of food cards : %i\n", smm_food_nr);
@@ -325,7 +331,7 @@ int main(int argc, const char * argv[]) {
         void* ptr;
         printf("%s %i %i %i\n", name, type, credit, energy);
         ptr = smmObj_genObject(name, SMMNODE_OBJTYPE_BOARD, type, credit, energy, 0);
-        smm_board_nr = smmdb_addTail(LISTNO_FESTCARD, ptr);
+        smm_festival_nr = smmdb_addTail(LISTNO_FESTCARD, ptr);
     }
     fclose(fp);
     printf("Total number of festival cards : %i\n", smm_festival_nr);
@@ -372,7 +378,7 @@ int main(int argc, const char * argv[]) {
     
 		//4-4. take action at the destination node of the board
         actionNode(turn);
-        //집은 지나가기만 해도 액션을 취해야 함, if 문 적용해야 함  
+        
         
         //4-5. next turn
         
