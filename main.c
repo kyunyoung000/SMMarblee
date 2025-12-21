@@ -86,13 +86,13 @@ int isGraduated(void)// check if any player is graduated
 }
         
 
-void goFoward(int player, int step)//make player go "step" steps on the board(check if player is graduated)   
+void goForward(int player, int step)//make player go "step" steps on the board(check if player is graduated)   
 {
      int i;
      void *ptr;
      
      ptr = smmdb_getData(LISTNO_NODE, smm_players[player].pos);
-     printf("start from %i(%s) (%i)\n", smm_players[player].pos, smmObj_getObjName(ptr), step);
+     printf("start from %i(%s) (%i)\n", smm_players[player].pos, smmObj_getObjectName(ptr), step);
      
      for(i=0; i<step; i++)
      {
@@ -107,7 +107,7 @@ void printPlayerStatus(void)
      for (i=0; i<smm_player_nr; i++)
      {
          printf("%s - position: %i(%s), credit:%i, energy: %i\n", smm_players[i].name, 
-         smm_players[i].pos, smmObj_getNodeName(smm_players[i].pos), smm_players[i].credit, smm_players[i].energy);
+         smm_players[i].pos, smm_players[i].pos, smm_players[i].credit, smm_players[i].energy);
      }
 }
 
@@ -140,7 +140,7 @@ int rolldie(int player)
     c = getchar();
     fflush(stdin);
     
-#if 1
+#if 0
     if (c == 'g')
         printGrades(player);
 #endif    
@@ -159,8 +159,8 @@ void actionNode(int player)
     int grade;
     void *gradePtr;//*어디에 붙여야 하는가  
     
-    ptrintf(" --> player%i pos : %i, type : %s, credit : %i, energy : %i\n", player, 
-               smm_players[player].pos, smmObj_getTypeName(ptr), credit, energy);
+    printf(" --> player%i pos : %i, type : %s, credit : %i, energy : %i\n", player, 
+               smm_players[player].pos, smmObj_getObjectType(ptr), credit, energy);
 
 
     switch(type)

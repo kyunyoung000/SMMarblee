@@ -73,7 +73,7 @@ typedef struct {
     
            
 //object generation
-void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade)//1차 영상이랑 다름, 확인 필요  
+void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade)  
 {
     smmObj_object_t* ptr;
     ptr= (smmObj_object_t*)malloc(sizeof(smmObj_object_t));
@@ -84,6 +84,7 @@ void* smmObj_genObject(char* name, int objType, int type, int credit, int energy
     ptr->credit = credit;
     ptr->energy = energy;
     ptr->grade = grade;
+
     
     return ((void*)ptr);
 }
@@ -122,12 +123,6 @@ int smmObj_getObjectCredit(void *ptr)
     return(objPtr->credit);
 }
     
-char* smmObj_getTypeName(void *ptr)
-{
-      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-      
-      return (objPtr->typename);
-}
 
 
     
@@ -138,18 +133,13 @@ int smmObj_getObjectGrade(void *ptr)
     return(objPtr->grade);
 }
     
+    
+  
 
-
-
-
-#if 0//이건 열어야하나 닫아놔야 하나  
-char* smmObj_getNodeName(smmNode_e type)
+#if 0
+char* smmObj_getGradeName(void *ptr)
 {
-    return smmObj_NodeName[type];
-}
-
-char* smmObj_getGradeName(smmGrade_e grade)
-{
-    return smmObj_GradeName[grade];
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;  
+    return (objPtr->gradename);
 }
 #endif
