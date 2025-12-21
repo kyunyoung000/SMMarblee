@@ -10,11 +10,6 @@
 
 
 
-#define SMMNODE_OBJTYPE_BOARD 0
-#define SMMNODE_OBJTYPE_GRADE 1
-#define SMMNODE_OBJTYPE_FOOD  2
-#define SMMNODE_OBJTYPE_FEST  3
-
 /* node type :
     lecture,
     restaurant,
@@ -24,6 +19,22 @@
     foodChance,
     festival
 */
+
+#define SMMNODE_TYPE_LECTURE           0
+#define SMMNODE_TYPE_RESTAURANT        1
+#define SMMNODE_TYPE_LABORATORY        2
+#define SMMNODE_TYPE_HOME              3
+#define SMMNODE_TYPE_GOTOLAB           4
+#define SMMNODE_TYPE_FOODCHANCE        5
+#define SMMNODE_TYPE_FESTIVAL          6
+
+
+#define SMMNODE_OBJTYPE_BOARD 0
+#define SMMNODE_OBJTYPE_GRADE 1
+#define SMMNODE_OBJTYPE_FOOD  2
+#define SMMNODE_OBJTYPE_FEST  3
+
+
 
 
 /* grade :
@@ -38,16 +49,16 @@
     C-
 */
 
-
+#define SMMNODE_MAX_GRADE       13
 
 //object generation
-int smmObj_genNode(char* name, int type, int credit, int energy);
-char* smmObj_getNodeName(int node_nr);
-int smmObj_getNodeType (int node_nr);
-int smmObj_getNodeEnergy(int node_nr);
-int smmObj_getNodeCredit(int node_nr);
-char* smmObj_getTypeName(int node_type);
-
+void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade);
+char* smmObj_getObjectName(void *ptr);
+int smmObj_getObjectType (void *ptr);
+int smmObj_getObjectEnergy(void *ptr);
+int smmObj_getObjectCredit(void *ptr);
+char* smmObj_getTypeName(void *ptr);
+int smmObj_getObjectGrade(void *ptr);
 //member retrieving
 
 

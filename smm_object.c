@@ -11,30 +11,24 @@
 
 #define MAX_NODENR      100
 #define MAX_NODETYPE    7
-#define MAX_GRADE       9
-
-#define SMMNODE_TYPE_LECTURE           0
-#define SMMNODE_TYPE_RESTAURANT        1
-#define SMMNODE_TYPE_LABORATORY        2
-#define SMMNODE_TYPE_HOME              3
-#define SMMNODE_TYPE_GOTOLAB           4
-#define SMMNODE_TYPE_FOODCHANCE        5
-#define SMMNODE_TYPE_FESTIVAL          6
 
 
-#define GRADE_A+      0
-#define GRADE_A0      1
-#define GRADE_A-      2
-#define GRADE_B+      3
-#define GRADE_B0      4
-#define GRADE_B-      5
-#define GRADE_C+      6
-#define GRADE_C0      7
-#define GRADE_C-      8
-#define GRADE_D+      9
-#define GRADE_D0      10
-#define GRADE_D-      11
-#define GRADE_F       12
+#define GRADE_A+        0
+#define GRADE_A0        1
+#define GRADE_A-        2
+#define GRADE_B+        3
+#define GRADE_B0        4
+#define GRADE_B-        5
+#define GRADE_C+        6
+#define GRADE_C0        7
+#define GRADE_C-        8
+#define GRADE_D+        9
+#define GRADE_D0        10
+#define GRADE_D-        11
+#define GRADE_F         12
+
+
+
 
 
 static char smmObj_NodeName[MAX_NODETYPE][MAX_CHARNAME] = {
@@ -63,7 +57,6 @@ static char smmObj_gradeName[MAX_GRADE][MAX_CHARNAME] = {
        "F",
 };
 
-static int smmObj_nodeNr = 0;
 
 // structure type definition
  
@@ -74,10 +67,8 @@ typedef struct {
         int credit;
         int energy;
         int grade;
-       }smmObj_board_t;
+       }smmObj_object_t;
 
-//structure instatnce array definition          
-static smmObj_board_t smmObj_board[MAX_NODENR];   
     
            
 //object generation
@@ -88,10 +79,10 @@ void* smmObj_genObject(char* name, int objType, int type, int credit, int energy
     
     strcpy(ptr->name, name); 
     ptr->type = type;
-    ptr->objType = type;
+    ptr->objType = objType;
     ptr->credit = credit;
     ptr->energy = energy;
-    
+    ptr->grade = grade;
     
     return ((void*)ptr);
 }
@@ -99,40 +90,63 @@ void* smmObj_genObject(char* name, int objType, int type, int credit, int energy
 
 
 //member retrieving
-char* smmObj_getNodeName(int node_Nr)// name, tyep, credit, energy 불러와야 하는데 왜 name이 2개일까(1차 영상에서 언급) 
+char* smmObj_getObjectName(void *ptr)
 {
-      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;//12.4.4:18 강의 시청 
+      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
       
-      return (objPtr->name);// 나중에 변형된 모습 
+      return (objPtr->name);
 }
 
 
-int smmObj_getNodeType(int node_Nr)
+int smmObj_getObjectType(void *ptr)
 {
-      return (smmObj_board[node_Nr].type);  
-
-}
-
-int smmObj_getEnergy(int node_Nr)
-{
-    return(smmObj_energy[node.Nr].energy);
-}
-
-char* smmObj_getTypeName(int node_type)
-{
+      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
       
-      return (smmObj_nodeName[node_type]);//.typename 적어야하는건가 
+      return (objPtr->type);  
+ 
 }
 
-int smmObj_getNodeCredit(int node_Nr) 
+int smmObj_getObjectEnergy(void *ptr)
 {
-    return(smmObj_credit[node_Nr].credit);
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+    
+    return(objPtr->energy);
+}
+
+char* smmObj_getTypeName(void *ptr)
+{
+      smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+      
+      return (objPtr->typename);
+}
+
+int smmObj_getObjectCredit(void *ptr) 
+{
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+    
+    return(objPtr->credit);
+}
+    
+int smmObj_getObjectobjType(void *ptr) 
+{
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+    
+    return(objPtr->objType);
+}
+
+    
+int smmObj_getObjectGrade(void *ptr) 
+{
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
+    
+    return(objPtr->grade);
+}
     
 
 
 
 
-#if 0
+#if 0//이건 열어야하나 닫아놔야 하나  
 char* smmObj_getNodeName(smmNode_e type)
 {
     return smmObj_NodeName[type];
